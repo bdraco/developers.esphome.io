@@ -695,9 +695,8 @@ and keeps the claims per owner in `fv.full_config.get().data["uart_exclusive"]`.
 platforms of the claiming component; an empty tuple skips the check of other components, not the claims of other
 owners. `scan_keys` is available in ESPHome 2027.1.0 and later (esphome/esphome#23985).
 Grouped CI builds share one bus between components, so in testing mode other components and other owners are not
-checked. `uart_tcp`
-uses it, and the `cdc_acm_uart` bridge platform claims both its `uart_id` and its `usb_cdc_acm_id` with the owner
-`bridge`, so a second bridge on the same UART or the same CDC-ACM interface is rejected.
+checked. `uart_tcp` uses it, and the `cdc_acm_uart` bridge platform claims both its `uart_id` and its `usb_cdc_acm_id`
+with the owner `bridge`, so a second bridge on the same UART or the same CDC-ACM interface is rejected.
 
 Finding other components is best effort: bare `id:` references, such as a `uart.write` action, and lambdas are missed.
 
